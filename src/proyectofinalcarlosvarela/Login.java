@@ -4,6 +4,8 @@
  */
 package proyectofinalcarlosvarela;
 
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author Msi GF63
@@ -11,6 +13,9 @@ package proyectofinalcarlosvarela;
 public class Login extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Login.class.getName());
+    Usuario administrador = new Usuario("admin", "1234", "Administrador");
+    Usuario invitado = new Usuario("invitado", "1234", "Invitado");
+    Usuario usuarioActual;
 
     /**
      * Creates new form Login
@@ -64,8 +69,6 @@ public class Login extends javax.swing.JFrame {
             }
         });
 
-        lblEstado.setText("jLabel4");
-
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -105,27 +108,38 @@ public class Login extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnRegistrarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnRegistrarMouseClicked
-        Usuario administrador = new Usuario("admin", "1234", "Administrador");
-        Usuario invitado = new Usuario("invitado", "1234", "Invitado");
+      
 
         String nombre = txtNombre.getText();
         String contra = txtContra.getText();
 
         if (nombre.equals(administrador.getNombre()) && contra.equals(administrador.getContra())) {
-            lblEstado.setText("Bienvenido administrador");
+            JOptionPane.showMessageDialog(this, "Ingreso como admin");
+            usuarioActual = administrador;
+            
+            Principal ventana = new Principal(usuarioActual);
 
+            ventana.setVisible(true);
+
+            this.dispose();
 
     }//GEN-LAST:event_btnRegistrarMouseClicked
     else if (nombre.equals(invitado.getNombre()) && contra.equals(invitado.getContra())) {
 
-            lblEstado.setText("Bienvenido invitado");
+            JOptionPane.showMessageDialog(this, "Ingreso como invitado");
+            usuarioActual = invitado;
+            
+            Principal ventana = new Principal(usuarioActual);
 
+            ventana.setVisible(true);
+
+            this.dispose();
+
+        } else {
+            lblEstado.setText("");
+            JOptionPane.showMessageDialog(this, "Usuario o contraseña incorrectos");
+            
         }
-        
-    else{
-        lblEstado.setText("");
-        javax.swing.JOptionPane.showMessageDialog(this,"Usuario o contraseña incorrectos");
-    }
 
     }
 
