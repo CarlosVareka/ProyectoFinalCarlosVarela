@@ -13,16 +13,16 @@ import javax.swing.JOptionPane;
 public class Login extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Login.class.getName());
-    Usuario administrador = new Usuario("admin", "1234", "Administrador");
-    Usuario invitado = new Usuario("invitado", "1234", "Invitado");
+  
     Usuario usuarioActual;
+    CrearUsuarios gestorUsuarios;
 
     /**
      * Creates new form Login
      */
     public Login() {
         initComponents();
-
+        gestorUsuarios = new CrearUsuarios();
     }
 
     /**
@@ -37,20 +37,24 @@ public class Login extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         jTextArea1 = new javax.swing.JTextArea();
         jLabel3 = new javax.swing.JLabel();
+        btnRegister = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
         jScrollPane2 = new javax.swing.JScrollPane();
         txtNombre = new javax.swing.JTextPane();
         jLabel2 = new javax.swing.JLabel();
         jScrollPane3 = new javax.swing.JScrollPane();
         txtContra = new javax.swing.JTextPane();
-        btnRegistrar = new javax.swing.JButton();
+        btnEntrar = new javax.swing.JButton();
         lblEstado = new javax.swing.JLabel();
+        btnRegistrar = new javax.swing.JButton();
 
         jTextArea1.setColumns(20);
         jTextArea1.setRows(5);
         jScrollPane1.setViewportView(jTextArea1);
 
         jLabel3.setText("jLabel3");
+
+        btnRegister.setText("Registrar");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -61,6 +65,13 @@ public class Login extends javax.swing.JFrame {
         jLabel2.setText("Contraseña");
 
         jScrollPane3.setViewportView(txtContra);
+
+        btnEntrar.setText("Entrar");
+        btnEntrar.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btnEntrarMouseClicked(evt);
+            }
+        });
 
         btnRegistrar.setText("Registrar");
         btnRegistrar.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -76,15 +87,20 @@ public class Login extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addGap(32, 32, 32)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(btnRegistrar, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnEntrar, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                         .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 165, Short.MAX_VALUE)
                         .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(jScrollPane3)))
-                .addGap(133, 133, 133)
-                .addComponent(lblEstado, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(765, Short.MAX_VALUE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(133, 133, 133)
+                        .addComponent(lblEstado, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(318, 318, 318)
+                        .addComponent(btnRegistrar, javax.swing.GroupLayout.PREFERRED_SIZE, 149, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(585, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -100,48 +116,44 @@ public class Login extends javax.swing.JFrame {
                     .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lblEstado))
                 .addGap(64, 64, 64)
-                .addComponent(btnRegistrar, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(270, Short.MAX_VALUE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnEntrar, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnRegistrar, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(261, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void btnRegistrarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnRegistrarMouseClicked
-      
+
+    private void btnEntrarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnEntrarMouseClicked
 
         String nombre = txtNombre.getText();
         String contra = txtContra.getText();
 
-        if (nombre.equals(administrador.getNombre()) && contra.equals(administrador.getContra())) {
-            JOptionPane.showMessageDialog(this, "Ingreso como admin");
-            usuarioActual = administrador;
+        usuarioActual = gestorUsuarios.buscarUsuario(nombre, contra);
+
+        if (usuarioActual != null) {
+
+            JOptionPane.showMessageDialog(this, "Bienvenido");
             
             Principal ventana = new Principal(usuarioActual);
-
+            
             ventana.setVisible(true);
 
             this.dispose();
-
-    }//GEN-LAST:event_btnRegistrarMouseClicked
-    else if (nombre.equals(invitado.getNombre()) && contra.equals(invitado.getContra())) {
-
-            JOptionPane.showMessageDialog(this, "Ingreso como invitado");
-            usuarioActual = invitado;
-            
-            Principal ventana = new Principal(usuarioActual);
-
-            ventana.setVisible(true);
-
-            this.dispose();
-
         } else {
-            lblEstado.setText("");
-            JOptionPane.showMessageDialog(this, "Usuario o contraseña incorrectos");
             
+            JOptionPane.showMessageDialog(this, "Usuario o contraseña incorrectos");
+
         }
 
-    }
+    }//GEN-LAST:event_btnEntrarMouseClicked
+
+    private void btnRegistrarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnRegistrarMouseClicked
+        CrearUsuario ventana = new CrearUsuario(gestorUsuarios);
+        ventana.setVisible(true);
+    }//GEN-LAST:event_btnRegistrarMouseClicked
 
     /**
      * @param args the command line arguments
@@ -169,6 +181,8 @@ public class Login extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnEntrar;
+    private javax.swing.JButton btnRegister;
     private javax.swing.JButton btnRegistrar;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
