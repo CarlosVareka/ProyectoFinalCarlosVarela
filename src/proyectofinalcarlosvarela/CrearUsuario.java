@@ -14,12 +14,19 @@ public class CrearUsuario extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CrearUsuario.class.getName());
     CrearUsuarios gestorUsuarios;
+    Informacion ventanaInformacion;
 
     /**
      * Creates new form CrearUsuario
      */
-    public CrearUsuario() {
+    public CrearUsuario(CrearUsuarios gestor, Informacion info) {
         initComponents();
+        
+        
+
+        gestorUsuarios = gestor;
+        ventanaInformacion = info;
+     
     }
 
     /**
@@ -127,6 +134,8 @@ public class CrearUsuario extends javax.swing.JFrame {
     public CrearUsuario(CrearUsuarios gestor) {
         initComponents();
         gestorUsuarios = gestor;
+        
+       
     }
     private void btnCrearMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnCrearMouseClicked
         String nombre = txtNombre.getText();
@@ -149,6 +158,9 @@ public class CrearUsuario extends javax.swing.JFrame {
         Usuario nuevo = new Usuario(nombre, contra, tipo);
         if (gestorUsuarios.agregarUsuario(nuevo)) {
             JOptionPane.showMessageDialog(this, "Usuario creado correctamente");
+            if (ventanaInformacion != null) {
+                ventanaInformacion.actualizarTabla();
+            }
             dispose();
         } else {
             JOptionPane.showMessageDialog(this, "Ese nombre de usuario ya existe");
@@ -177,7 +189,7 @@ public class CrearUsuario extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new CrearUsuario().setVisible(true));
+        //java.awt.EventQueue.invokeLater(() -> new CrearUsuario().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

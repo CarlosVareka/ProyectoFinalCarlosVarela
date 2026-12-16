@@ -13,6 +13,11 @@ import java.util.ArrayList;
 public class CrearUsuarios {
     ArrayList<Usuario> usuarios = new ArrayList<>();
     
+    public CrearUsuarios() {
+        usuarios.add(new Usuario("admin", "1234", "Administrador"));
+        usuarios.add(new Usuario("invitado", "1234", "Invitado"));
+    }
+    
     public boolean agregarUsuario(Usuario nuevo) {
 
         for (Usuario usuario : usuarios) {

@@ -50,7 +50,7 @@ public class Principal extends javax.swing.JFrame {
         jButton2 = new javax.swing.JButton();
         btnEditortexto = new javax.swing.JButton();
         jButton3 = new javax.swing.JButton();
-        jButton5 = new javax.swing.JButton();
+        btnInfo = new javax.swing.JButton();
         btnFondo = new javax.swing.JButton();
         lblUsu = new javax.swing.JLabel();
         lbltipo = new javax.swing.JLabel();
@@ -65,9 +65,9 @@ public class Principal extends javax.swing.JFrame {
         jButton1 = new javax.swing.JButton();
         btnColorF = new javax.swing.JButton();
         jMenuBar1 = new javax.swing.JMenuBar();
-        jMenu1 = new javax.swing.JMenu();
-        jMenu2 = new javax.swing.JMenu();
-        jMenu3 = new javax.swing.JMenu();
+        menuUser = new javax.swing.JMenu();
+        MenuSesion = new javax.swing.JMenu();
+        MenuInicio = new javax.swing.JMenu();
 
         menu1.setLabel("File");
         menuBar1.add(menu1);
@@ -97,10 +97,10 @@ public class Principal extends javax.swing.JFrame {
         );
         panelBarraLayout.setVerticalGroup(
             panelBarraLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelBarraLayout.createSequentialGroup()
-                .addContainerGap(12, Short.MAX_VALUE)
+            .addGroup(panelBarraLayout.createSequentialGroup()
+                .addContainerGap()
                 .addComponent(btnCerrarS)
-                .addContainerGap())
+                .addContainerGap(28, Short.MAX_VALUE))
         );
 
         jpPrincipal.setBackground(new java.awt.Color(102, 102, 102));
@@ -125,7 +125,12 @@ public class Principal extends javax.swing.JFrame {
 
         jButton3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/fotos/us.png"))); // NOI18N
 
-        jButton5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/fotos/inf.png"))); // NOI18N
+        btnInfo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/fotos/inf.png"))); // NOI18N
+        btnInfo.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btnInfoMouseClicked(evt);
+            }
+        });
 
         btnFondo.setText("Color del fondo");
         btnFondo.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -183,7 +188,7 @@ public class Principal extends javax.swing.JFrame {
                         .addGap(79, 79, 79)
                         .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 216, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(76, 76, 76)
-                        .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 226, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(btnInfo, javax.swing.GroupLayout.PREFERRED_SIZE, 226, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 138, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(126, 126, 126)
                 .addGroup(jpPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -242,8 +247,8 @@ public class Principal extends javax.swing.JFrame {
                             .addGroup(jpPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                                 .addComponent(lbltipo)
                                 .addComponent(lblTipo))
-                            .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 136, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 22, Short.MAX_VALUE)
+                            .addComponent(btnInfo, javax.swing.GroupLayout.PREFERRED_SIZE, 136, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 40, Short.MAX_VALUE)
                 .addGroup(jpPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(btnEditortexto, javax.swing.GroupLayout.PREFERRED_SIZE, 162, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(jpPrincipalLayout.createSequentialGroup()
@@ -267,26 +272,26 @@ public class Principal extends javax.swing.JFrame {
                 .addGap(80, 80, 80))
         );
 
-        jMenu1.setText("Users");
-        jMenu1.addActionListener(this::jMenu1ActionPerformed);
-        jMenuBar1.add(jMenu1);
+        menuUser.setText("Users");
+        menuUser.addActionListener(this::menuUserActionPerformed);
+        jMenuBar1.add(menuUser);
 
-        jMenu2.setText("Sesion");
-        jMenu2.addMouseListener(new java.awt.event.MouseAdapter() {
+        MenuSesion.setText("Sesion");
+        MenuSesion.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
-                jMenu2MouseClicked(evt);
+                MenuSesionMouseClicked(evt);
             }
         });
-        jMenuBar1.add(jMenu2);
+        jMenuBar1.add(MenuSesion);
 
-        jMenu3.setText("Inicio");
-        jMenu3.addMouseListener(new java.awt.event.MouseAdapter() {
+        MenuInicio.setText("Inicio");
+        MenuInicio.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
-                jMenu3MouseClicked(evt);
+                MenuInicioMouseClicked(evt);
             }
         });
-        jMenu3.addActionListener(this::jMenu3ActionPerformed);
-        jMenuBar1.add(jMenu3);
+        MenuInicio.addActionListener(this::MenuInicioActionPerformed);
+        jMenuBar1.add(MenuInicio);
 
         setJMenuBar(jMenuBar1);
 
@@ -306,16 +311,17 @@ public class Principal extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jpPrincipal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(panelBarra, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(jpPrincipal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(panelBarra, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnCerrarSMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnCerrarSMouseClicked
-        Login ventana = new Login();
+         Login ventana = new Login(gestorUsuarios);
 
         ventana.setVisible(true);
 
@@ -434,28 +440,35 @@ public class Principal extends javax.swing.JFrame {
         lblTipo.setFont(nueva);
     }//GEN-LAST:event_jcbEstiloActionPerformed
 
-    private void jMenu1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenu1ActionPerformed
+    private void menuUserActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuUserActionPerformed
         
-    }//GEN-LAST:event_jMenu1ActionPerformed
+    }//GEN-LAST:event_menuUserActionPerformed
 
-    private void jMenu3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenu3ActionPerformed
+    private void MenuInicioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MenuInicioActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jMenu3ActionPerformed
+    }//GEN-LAST:event_MenuInicioActionPerformed
 
-    private void jMenu3MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jMenu3MouseClicked
+    private void MenuInicioMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_MenuInicioMouseClicked
         Login ventana = new Login();
 
         ventana.setVisible(true);
 
         this.dispose();
-    }//GEN-LAST:event_jMenu3MouseClicked
+    }//GEN-LAST:event_MenuInicioMouseClicked
 
-    private void jMenu2MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jMenu2MouseClicked
+    private void MenuSesionMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_MenuSesionMouseClicked
     CrearUsuario ventana = new CrearUsuario(gestorUsuarios);
     ventana.setVisible(true);
     
  
-    }//GEN-LAST:event_jMenu2MouseClicked
+    }//GEN-LAST:event_MenuSesionMouseClicked
+
+    private void btnInfoMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnInfoMouseClicked
+       Informacion ventana = new Informacion(usuarioActual, gestorUsuarios);
+        ventana.setVisible(true);
+        
+        
+    }//GEN-LAST:event_btnInfoMouseClicked
 
     /**
      * @param args the command line arguments
@@ -482,21 +495,20 @@ public class Principal extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JMenu MenuInicio;
+    private javax.swing.JMenu MenuSesion;
     private javax.swing.JButton btnCerrarS;
     private javax.swing.JButton btnColorF;
     private javax.swing.JButton btnEditortexto;
     private javax.swing.JButton btnFondo;
+    private javax.swing.JButton btnInfo;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton5;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
-    private javax.swing.JMenu jMenu1;
-    private javax.swing.JMenu jMenu2;
-    private javax.swing.JMenu jMenu3;
     private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JComboBox<String> jcbEstilo;
     private javax.swing.JComboBox<String> jcbFuente;
@@ -509,6 +521,7 @@ public class Principal extends javax.swing.JFrame {
     private java.awt.Menu menu1;
     private java.awt.Menu menu2;
     private java.awt.MenuBar menuBar1;
+    private javax.swing.JMenu menuUser;
     public javax.swing.JPanel panelBarra;
     // End of variables declaration//GEN-END:variables
 }
