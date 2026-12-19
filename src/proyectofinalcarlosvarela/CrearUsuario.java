@@ -66,10 +66,6 @@ public class CrearUsuario extends javax.swing.JFrame {
 
         jLabel4.setText("Ingrese tipo");
 
-        txtNombre.setText("jTextField1");
-
-        txtContra.setText("jTextField2");
-
         btnCrear.setText("Crear");
         btnCrear.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {

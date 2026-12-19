@@ -5,6 +5,7 @@
 package proyectofinalcarlosvarela;
 
 import javax.swing.JOptionPane;
+import javax.swing.SwingUtilities;
 
 /**
  *
@@ -23,11 +24,13 @@ public class Login extends javax.swing.JFrame {
     public Login() {
         initComponents();
         gestorUsuarios = new CrearUsuarios();
+        iniciarCarga();
     }
 
     public Login(CrearUsuarios gestor) {
         initComponents();
         gestorUsuarios = gestor;
+        iniciarCarga();
     }
 
     /**
@@ -52,6 +55,7 @@ public class Login extends javax.swing.JFrame {
         txtContra = new javax.swing.JTextPane();
         btnEntrar = new javax.swing.JButton();
         lblEstado = new javax.swing.JLabel();
+        barraCarga = new javax.swing.JProgressBar();
 
         jTextArea1.setColumns(20);
         jTextArea1.setRows(5);
@@ -100,7 +104,9 @@ public class Login extends javax.swing.JFrame {
                         .addComponent(jScrollPane3)))
                 .addGap(133, 133, 133)
                 .addComponent(lblEstado, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(919, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(barraCarga, javax.swing.GroupLayout.PREFERRED_SIZE, 329, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(584, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -111,11 +117,17 @@ public class Login extends javax.swing.JFrame {
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(44, 44, 44)
                 .addComponent(jLabel2)
-                .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblEstado))
-                .addGap(64, 64, 64)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(18, 18, 18)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblEstado))
+                        .addGap(64, 64, 64))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(barraCarga, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)))
                 .addComponent(btnEntrar, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(280, Short.MAX_VALUE))
         );
@@ -148,6 +160,38 @@ public class Login extends javax.swing.JFrame {
 
     }//GEN-LAST:event_btnEntrarMouseClicked
 
+    public void iniciarCarga() {
+
+        int min = barraCarga.getMinimum();
+        int max = barraCarga.getMaximum();
+
+        Thread ejemplo = new Thread(() -> {
+
+            int i = min;
+
+            while (i < max) {
+
+                try {
+                    i++;
+
+                    int valor = i;
+
+                    SwingUtilities.invokeLater(() -> { barraCarga.setValue(valor); });
+
+                    Thread.sleep(50);
+
+                } catch (InterruptedException ex) {
+                    System.out.println("Error en la carga");
+                }
+            }
+
+            SwingUtilities.invokeLater(() -> { barraCarga.setVisible(false);});
+
+        });
+
+        ejemplo.start();
+    }
+
     private void btnRegistrarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnRegistrarMouseClicked
         //No se eliminarlo
     }//GEN-LAST:event_btnRegistrarMouseClicked
@@ -178,6 +222,7 @@ public class Login extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JProgressBar barraCarga;
     private javax.swing.JButton btnEntrar;
     private javax.swing.JButton btnRegister;
     private javax.swing.JButton btnRegistrar;

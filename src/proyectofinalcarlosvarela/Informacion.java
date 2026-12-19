@@ -4,6 +4,8 @@
  */
 package proyectofinalcarlosvarela;
 
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
@@ -33,6 +35,12 @@ public class Informacion extends javax.swing.JFrame {
         tabla.addColumn("ID");
         tabla.addColumn("Nombre");
         tabla.addColumn("Rol");
+        //No vimos esto pero el programa pedia que se viera la hora y la fecha
+        actualizarFechaHora();
+
+        javax.swing.Timer tiempo = new javax.swing.Timer(1000, e -> {actualizarFechaHora(); });
+
+        tiempo.start();
 
         iniciarInformacion();
 
@@ -320,7 +328,11 @@ public class Informacion extends javax.swing.JFrame {
             }
 
             usuarioEditando = gestorUsuarios.getUsuarios().get(fila);
-
+            if (usuarioEditando.getNombre().equals("admin")) {
+                JOptionPane.showMessageDialog(this, "No puedes editar al administrador principal");
+                usuarioEditando = null;
+                return;
+            }
             txtEditarNombre.setText(usuarioEditando.getNombre());
             txtEditarContra.setText(usuarioEditando.getContra());
             jcbEditarTipos.setSelectedItem(usuarioEditando.getTipo());
@@ -374,14 +386,17 @@ public class Informacion extends javax.swing.JFrame {
         }
 
         Usuario usuarioEliminar = gestorUsuarios.getUsuarios().get(fila);
-        
-        
+
+        if (usuarioEliminar == usuarioActual) {
+            JOptionPane.showMessageDialog(this, "No puedes eliminar tu propio usuario");
+            return;
+        }
         if (usuarioEliminar.getNombre().equals("admin")) {
             JOptionPane.showMessageDialog(this, "No puedes eliminar al administrador principal");
             return;
         }
 
-        int confirmar = JOptionPane.showConfirmDialog(this,"Estas seguro de eliminar al usuario?");
+        int confirmar = JOptionPane.showConfirmDialog(this, "Estas seguro de eliminar al usuario?");
 
         if (confirmar == JOptionPane.YES_OPTION) {
             gestorUsuarios.getUsuarios().remove(usuarioEliminar);
@@ -390,8 +405,19 @@ public class Informacion extends javax.swing.JFrame {
 
             JOptionPane.showMessageDialog(this, "Usuario eliminado correctamente");
         }
-        
+
     }//GEN-LAST:event_btnEliminarMouseClicked
+
+    public void actualizarFechaHora() {
+         //No vimos esto pero el programa pedia que se viera la hora y la fecha
+        Date fecha = new Date();
+
+        SimpleDateFormat formatoFecha = new SimpleDateFormat("dd/MM/yyyy");
+        SimpleDateFormat formatoHora = new SimpleDateFormat("hh:mm:ss a");
+
+        lblFecha.setText(formatoFecha.format(fecha));
+        lblHora.setText(formatoHora.format(fecha));
+    }
 
     private void btnCerrarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnCerrarMouseClicked
         this.dispose();
